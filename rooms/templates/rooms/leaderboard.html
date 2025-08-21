@@ -1,0 +1,28 @@
+<!-- {% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Leaderboard</h2>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Kills</th>
+        <th>Wins</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for leader in leaders %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ leader.player.username }}</td>
+        <td>{{ leader.kills }}</td>
+        <td>{{ leader.wins }}</td>
+        <td>{{ leader.points }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %} -->

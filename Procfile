@@ -1,0 +1,1 @@
+web: gunicorn bgmi_site.wsgi --log-file -

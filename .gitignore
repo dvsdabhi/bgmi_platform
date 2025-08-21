@@ -1,0 +1,38 @@
+# Python cache / compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+venv/
+ENV/
+env.bak/
+*.env
+
+# Django stuff
+*.log
+*.pot
+*.pyc
+db.sqlite3
+media/
+
+# Static files (if collected)
+staticfiles/
+static/
+
+# VSCode / IDE
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Migrations (optional - if you don't want to keep them)
+# */migrations/
+# !*/migrations/__init__.py
+
+# Node (if Next.js frontend included in same repo)
+node_modules/
+.next/

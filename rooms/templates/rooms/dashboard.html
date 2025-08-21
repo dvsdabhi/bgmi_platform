@@ -1,0 +1,82 @@
+<!-- {% extends 'base.html' %}
+{% block title %}Dashboard — BGMI Rooms{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Entries Dashboard</h1>
+
+<form method="get" class="flex gap-3 items-end mb-4">
+  <div>
+    <label class="block text-sm font-medium">Match</label>
+    <select name="match" class="mt-1 px-3 py-2 border rounded">
+      <option value="">All</option>
+      {% for m in matches %}
+        <option value="{{ m.id }}" {% if selected_match == m.id %}selected{% endif %}>{{ m.title }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="block text-sm font-medium">Status</label>
+    <select name="status" class="mt-1 px-3 py-2 border rounded">
+      <option value="">All</option>
+      <option value="PENDING" {% if selected_status == 'PENDING' %}selected{% endif %}>Pending</option>
+      <option value="VERIFIED" {% if selected_status == 'VERIFIED' %}selected{% endif %}>Verified</option>
+      <option value="REJECTED" {% if selected_status == 'REJECTED' %}selected{% endif %}>Rejected</option>
+    </select>
+  </div>
+  <button class="px-4 py-2 bg-black text-white rounded-lg">Filter</button>
+</form>
+
+<div class="overflow-x-auto bg-white rounded-xl shadow">
+  <table class="min-w-full text-sm">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="px-3 py-2 text-left">When</th>
+        <th class="px-3 py-2 text-left">Player</th>
+        <th class="px-3 py-2 text-left">BGMI ID</th>
+        <th class="px-3 py-2 text-left">Match</th>
+        <th class="px-3 py-2 text-left">Txn ID</th>
+        <th class="px-3 py-2 text-left">Screenshot</th>
+        <th class="px-3 py-2 text-left">Status</th>
+        <th class="px-3 py-2 text-left">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in entries %}
+      <tr class="border-t">
+        <td class="px-3 py-2">{{ e.created_at|date:"d M, h:i A" }}</td>
+        <td class="px-3 py-2">{{ e.player_name }}</td>
+        <td class="px-3 py-2">{{ e.bgmi_id }}</td>
+        <td class="px-3 py-2">
+          <div class="font-medium">{{ e.match.title }}</div>
+          <div class="text-xs text-gray-500">{{ e.match.date_time|date:"d M Y, h:i A" }}</div>
+          {% if e.status == 'VERIFIED' and e.match.room_id and e.match.room_password %}
+            <div class="mt-1 text-xs p-2 bg-green-50 border rounded">
+              Room: <b>{{ e.match.room_id }}</b> / Pass: <b>{{ e.match.room_password }}</b>
+            </div>
+          {% endif %}
+        </td>
+        <td class="px-3 py-2">{{ e.txn_id|default:"—" }}</td>
+        <td class="px-3 py-2">
+          {% if e.payment_screenshot %}
+            <a href="{{ e.payment_screenshot.url }}" target="_blank" class="underline">View</a>
+          {% else %}—{% endif %}
+        </td>
+        <td class="px-3 py-2">
+          <span class="px-2 py-1 rounded text-xs
+           {% if e.status == 'PENDING' %} bg-yellow-100 text-yellow-800
+           {% elif e.status == 'VERIFIED' %} bg-green-100 text-green-800
+           {% else %} bg-red-100 text-red-800 {% endif %}">
+            {{ e.status }}
+          </span>
+        </td>
+        <td class="px-3 py-2 space-x-2">
+          <a href="{% url 'verify_entry' e.id %}" class="px-2 py-1 bg-green-600 text-white rounded">Verify</a>
+          <a href="{% url 'reject_entry' e.id %}" class="px-2 py-1 bg-red-600 text-white rounded">Reject</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8" class="px-3 py-4 text-center text-gray-500">No entries found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %} -->

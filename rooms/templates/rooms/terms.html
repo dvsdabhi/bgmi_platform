@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms and Conditions</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* Header Banner */
+    .terms-header {
+      background: linear-gradient(90deg, #004aad, #0077ff);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .terms-header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    /* Content */
+    .terms-container {
+      max-width: 900px;
+      margin: -30px auto 40px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    .terms-container h2 {
+      margin-top: 20px;
+      font-size: 1.4rem;
+      color: #2c3e50;
+      font-weight: 600;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+
+    .terms-container p {
+      margin: 15px 0;
+      font-size: 1rem;
+      text-align: justify;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .terms-header h1 {
+        font-size: 2rem;
+      }
+      .terms-container {
+        margin: -20px 15px 30px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="terms-header">
+    <h1>Terms and Conditions</h1>
+  </div>
+
+  <!-- Terms Content -->
+  <div class="terms-container">
+    {% for term in terms %}
+      <h2>{{term.title}}</h2>
+      <p>
+        {{ term.content|linebreaksbr }}
+      </p>
+    {% endfor %}
+  </div>
+</body>
+</html>
+{% endblock %}

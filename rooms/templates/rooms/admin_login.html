@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login — BGMI Rooms{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded-xl shadow p-6">
+  <h1 class="text-xl font-bold mb-4">Admin Login</h1>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+      <label class="block text-sm font-medium">Username</label>
+      {{ form.username }}
+    </div>
+    <div>
+      <label class="block text-sm font-medium">Password</label>
+      {{ form.password }}
+    </div>
+    <button class="px-4 py-2 bg-black text-white rounded-lg">Login</button>
+  </form>
+  <p class="text-xs text-gray-500 mt-3">Use Django superuser/staff account.</p>
+</div>
+<script>
+  (function() {
+    const addClass = (els) => els.forEach(el => el.classList.add('mt-1','w-full','px-3','py-2','border','rounded'));
+    addClass([document.querySelector('#id_username'), document.querySelector('#id_password')].filter(Boolean));
+  })();
+</script>
+{% endblock %}

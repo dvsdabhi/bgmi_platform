@@ -1,0 +1,130 @@
+{% extends 'base.html' %} {% block title %} Join {{ match.title }} — BGMI Rooms
+{% endblock %} {% block content %}
+<div class="grid md:grid-cols-2 gap-8">
+  <div class="bg-white rounded-xl shadow p-6">
+    <h1 class="text-2xl font-bold mb-2">{{ match.title }}</h1>
+    <p class="text-gray-600">{{ match.match_date|date:"d M Y, h:i A" }} IST</p>
+    {% if match.map_type %}
+    <p class="text-gray-600">Map: {{ match.map_type }} ({{ match.mode }})</p>
+    {% endif %}
+    <p class="mt-2">Entry Fee: <b>₹{{ match.entry_fee }}</b></p>
+    <p class="mt-1">Prize Pool 1st: <b>₹{{ match.first_prize }}</b></p>
+    <p class="mt-1">Prize Pool 2nd: <b>₹{{ match.second_prize }}</b></p>
+    <p class="mt-1">Prize Pool 3rd: <b>₹{{ match.third_prize }}</b></p>
+    <p style="color: red;">(Price pool each squadwise not get single player)</p>
+
+    <div class="mt-4">
+      <!-- <p class="font-semibold">Scan & Pay (UPI): {{ match.upi_id }}</p> -->
+      <p class="text-gray-700 mb-2">
+        If you want to join, click the button below 👇
+      </p>
+      <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%20I%20want%20to%20join%20the%20match" 
+        target="_blank" 
+        class="inline-block bg-green-500 text-white font-semibold px-4 py-2 rounded-lg shadow hover:bg-green-600 transition">
+        📲 Message Me on WhatsApp
+      </a>
+      
+    </div>
+
+    {% if match.room_id and match.room_password %}
+    <div class="mt-4 p-3 bg-yellow-50 border rounded">
+      <p class="text-sm text-gray-700">
+        Room ID/Password will be shown to <b>verified</b> entries on dashboard
+        (not here).
+      </p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-6">
+    <!-- <h2 class="text-xl font-semibold mb-4">Join SQUAD Details</h2>  -->
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-bold">Join SQUAD Details</h2>
+      
+      <span class="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-lg shadow">
+        {{ joined_squads }} / 25 Squads Joined
+      </span>
+    </div>
+    <div class="flex items-center space-x-6 bg-gray-100 p-4 rounded-lg shadow-md mb-4">
+      
+      <!-- Joined Squad Details -->
+      <p class="text-lg font-semibold text-green-600">
+        ✅ Joined Squads: {{ joined_squads }}
+      </p>
+
+      <!-- Remaining Squad Details -->
+      <p class="text-lg font-semibold text-red-600">
+        🕒 Remaining Squads: {{ Remaining_Squads }}
+      </p>
+
+      <!-- Total Squads -->
+      <p class="text-lg font-semibold text-blue-600">
+        🎯 Total Squads: {{ total_squads }}
+      </p>
+
+    </div>
+    <!-- ✅ Squad list (Leader + Members + Team) -->
+    {% if squads %}
+      <div class="space-y-4">
+        {% for squad in squads %}
+          <div class="border rounded-lg p-4 bg-white shadow-sm hover:shadow-md transition">
+            
+            <!-- Squad Name + Team -->
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-indigo-600">
+                {{ squad.squad_name }}
+              </h3>
+              {% if squad.team %}
+                <span class="px-3 py-1 text-xs font-semibold bg-indigo-100 text-indigo-700 rounded-full">
+                  {{ squad.team.name }}
+                </span>
+              {% endif %}
+            </div>
+
+            <!-- Leader -->
+            <p class="text-sm text-gray-700 mt-2">
+              <span class="font-semibold">Leader:</span> {{ squad.leader.name }}
+            </p>
+
+            <!-- Members -->
+            <div class="mt-3">
+              <p class="font-semibold text-sm text-gray-800">Team Members:</p>
+              <ul class="mt-1 space-y-1 text-sm text-gray-600">
+                {% for player in squad.players.all %}
+                  <li class="flex items-center gap-2">
+                    <span class="text-green-500">✔</span> {{ player.name }}
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-gray-500">You haven’t joined any squad yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  // Add Tailwind-like styles to inputs without extra CSS
+  (function () {
+    const addClass = (sel) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        el.classList.add(
+          'mt-1',
+          'w-full',
+          'px-3',
+          'py-2',
+          'border',
+          'rounded',
+          'focus:outline-none',
+          'focus:ring',
+          'focus:border-black'
+        );
+      });
+    };
+    addClass('input, textarea, select');
+  })();
+</script>
+{% endblock %}
